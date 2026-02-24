@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 होली की हार्दिक शुभकामनाएं 🎉</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&family=Yatra+One&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(45deg, #ff007f, #ffaa00, #00ffcc, #7a00ff);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            color: white;
+            text-align: center;
+        }
+
+        /* Animated Background */
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Welcome Screen */
+        #welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 9999;
+            backdrop-filter: blur(10px);
+        }
+
+        .open-btn {
+            font-size: 25px;
+            font-weight: 800;
+            font-family: 'Yatra One', cursive;
+            padding: 15px 40px;
+            background: linear-gradient(90deg, #ff0055, #ffdd00);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 10px 20px rgba(255, 0, 85, 0.5), inset 0 5px 10px rgba(255, 255, 255, 0.4);
+            animation: bounce 1.5s infinite, colorChangeBG 3s infinite alternate;
+            transition: transform 0.2s;
+        }
+
+        .open-btn:active {
+            transform: scale(0.9);
+        }
+
+        /* Main Content */
+        #main-content {
+            display: none;
+            padding: 20px;
+            min-height: 100vh;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Text Animations */
+        .glow-text {
+            font-family: 'Yatra One', cursive;
+            font-size: 35px;
+            margin: 15px 0;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px #fff, 0 0 20px #ff00ff, 0 0 30px #ff00ff, 0 0 40px #ff007f;
+            animation: textPulse 2s infinite alternate, rainbowText 5s linear infinite;
+        }
+
+        .dynamic-text {
+            animation: zoomInOut 1.5s infinite alternate;
+        }
+
+        #sender-name {
+            font-size: 45px;
+            font-family: 'Yatra One', cursive;
+            color: #ffff00;
+            text-shadow: 0 0 10px #ffdd00, 0 0 20px #ff8800, 0 0 40px #ff0000;
+            margin-bottom: 10px;
+            animation: float 3s ease-in-out infinite, colorChange 4s infinite alternate;
+        }
+
+        /* Countdown Timer Section */
+        .countdown-container {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 15px;
+            margin: 20px auto;
+            width: 95%;
+            max-width: 400px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            animation: pulseBox 2s infinite;
+        }
+
+        .countdown-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+            animation: colorChange 3s infinite alternate;
+        }
+
+        .timer-box {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .time-slot {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 10px;
+            border-radius: 12px;
+            min-width: 70px;
+            border: 1px solid #00ffcc;
+            box-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+        }
+
+        .time-slot span {
+            display: block;
+            font-size: 26px;
+            font-weight: 900;
+            color: #ffff00;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        .time-slot p {
+            font-size: 12px;
+            color: #fff;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        /* GIF Container 3D */
+        .gif-box {
+            width: 90%;
+            max-width: 350px;
+            margin: 20px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 5px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 30px #00ffcc;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .gif-box img {
+            width: 100%;
+            display: block;
+        }
+
+        /* Gift Box & Message Section */
+        .gift-section {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 15px;
+            border: 1px solid #ff00ff;
+        }
+
+        .gift-msg {
+            font-size: 20px;
+            font-weight: bold;
+            color: #00ffcc;
+            text-shadow: 0 0 10px #00ffcc;
+            animation: zoomInOut 2s infinite alternate;
+        }
+
+        .gift-box-icon {
+            font-size: 60px;
+            text-decoration: none;
+            display: inline-block;
+            filter: drop-shadow(0 0 20px #ffdd00);
+            animation: shake 2s infinite;
+        }
+
+        /* Interactive Form */
+        .input-box {
+            width: 90%;
+            max-width: 300px;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            border: 3px solid #ffdd00;
+            border-radius: 30px;
+            outline: none;
+            box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.3), 0 0 15px #ffdd00;
+            margin-bottom: 20px;
+            color: #333;
+            animation: pulseBox 1.5s infinite alternate;
+        }
+
+        .whatsapp-btn {
+            font-size: 22px;
+            font-weight: bold;
+            padding: 15px 30px;
+            background: linear-gradient(90deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.6), inset 0 5px 10px rgba(255, 255, 255, 0.4);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            animation: pulse 1.5s infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 90%;
+            max-width: 350px;
+            margin: 0 auto;
+        }
+
+        /* Keyframe Animations */
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-2deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(2deg);
+            }
+        }
+
+        @keyframes textPulse {
+            from {
+                text-shadow: 0 0 10px #fff, 0 0 20px #ff00ff;
+            }
+
+            to {
+                text-shadow: 0 0 20px #fff, 0 0 30px #ff00ff, 0 0 40px #00ffcc;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 10px 25px rgba(37, 211, 102, 0.6);
+            }
+
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 10px 40px rgba(37, 211, 102, 0.9);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 10px 25px rgba(37, 211, 102, 0.6);
+            }
+        }
+
+        @keyframes pulseBox {
+            0% {
+                box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            }
+
+            100% {
+                box-shadow: 0 0 25px rgba(255, 255, 255, 0.9);
+            }
+        }
+
+        @keyframes shake {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            10%,
+            30%,
+            50%,
+            70%,
+            90% {
+                transform: rotate(-10deg) scale(1.1);
+            }
+
+            20%,
+            40%,
+            60%,
+            80% {
+                transform: rotate(10deg) scale(1.1);
+            }
+
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+
+        @keyframes zoomInOut {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.08);
+            }
+        }
+
+        @keyframes colorChange {
+            0% {
+                color: #ffff00;
+            }
+
+            33% {
+                color: #00ffcc;
+            }
+
+            66% {
+                color: #ff00ff;
+            }
+
+            100% {
+                color: #ffaa00;
+            }
+        }
+
+        @keyframes rainbowText {
+            0% {
+                filter: hue-rotate(0deg);
+            }
+
+            100% {
+                filter: hue-rotate(360deg);
+            }
+        }
+
+        @keyframes colorChangeBG {
+            0% {
+                filter: hue-rotate(0deg);
+            }
+
+            100% {
+                filter: hue-rotate(90deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MP3 Audio File -->
+    <audio id="holi-audio" loop>
+        <source src="holi.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Welcome Screen -->
+    <div id="welcome-screen">
+        <h2 class="glow-text dynamic-text" style="font-size: 28px; margin-bottom: 40px;">होली का रंगीन तोहफा 🎨</h2>
+        <button class="open-btn" onclick="openMagic()">जादुई गुलाल को छुएं ✋</button>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content">
+
+        <h1 class="glow-text">🎉 होली की हार्दिक शुभकामनाएं 🎉</h1>
+        <h2 id="sender-name">किसी अपने</h2>
+        <h3 class="glow-text dynamic-text" style="font-size: 22px;">की तरफ से!</h3>
+
+        <!-- Countdown Timer -->
+        <div class="countdown-container">
+            <div class="countdown-title">🎨 होली आने में बचे हैं 🎨</div>
+            <div class="timer-box" id="timer-box">
+                <div class="time-slot"><span id="days">00</span>
+                    <p>दिन</p>
+                </div>
+                <div class="time-slot"><span id="hours">00</span>
+                    <p>घंटे</p>
+                </div>
+                <div class="time-slot"><span id="minutes">00</span>
+                    <p>मिनट</p>
+                </div>
+                <div class="time-slot"><span id="seconds">00</span>
+                    <p>सेकंड</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- GIF Container -->
+        <div class="gif-box">
+            <img src="holi.gif" alt="Holi Special GIF">
+        </div>
+
+        <!-- Gift Section -->
+        <div class="gift-section">
+            <p class="gift-msg"><span id="gift-sender-name" style="color:#ffff00;">किसी अपने</span> ने आपके लिए एक खास तोहफा भेजा है! 🎁</p>
+            <a href="https://www.updatesphere.in" target="_blank" class="gift-box-icon">🎁</a>
+            <p style="font-size: 13px; color: #fff; text-shadow: 1px 1px 2px #000; animation: zoomInOut 1.5s infinite alternate;">(तोहफा खोलने के लिए डिब्बे पर क्लिक करें)</p>
+        </div>
+
+        <!-- Share Section -->
+        <input type="text" id="user-name-input" class="input-box" placeholder="👉 अपना नाम यहाँ लिखें...">
+
+        <button class="whatsapp-btn" onclick="shareOnWhatsApp()">
+            🟢 WhatsApp पर शेयर करें
+        </button>
+
+    </div>
+
+    <script>
+        // URL Parameter Logic
+        const urlParams = new URLSearchParams(window.location.search);
+        let senderName = urlParams.get('n');
+
+        if (senderName) {
+            document.getElementById('sender-name').innerText = senderName;
+            document.getElementById('gift-sender-name').innerText = senderName;
+        }
+
+        // Countdown Timer Logic (Target Date: 4 March 2026)
+        const holiDate = new Date("March 4, 2026 00:00:00").getTime();
+
+        const countdownFunction = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = holiDate - now;
+
+            if (distance < 0) {
+                clearInterval(countdownFunction);
+                document.getElementById("timer-box").innerHTML = "<h3 style='color:#ffff00; font-size:24px; text-shadow:0 0 10px #ff0000;'>होली आ गई है! जमकर रंग खेलें 🎉</h3>";
+            } else {
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+                document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+                document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+                document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+            }
+        }, 1000);
+
+        // Play Music & Show Page 
+        function openMagic() {
+            document.getElementById('welcome-screen').style.display = 'none';
+            document.getElementById('main-content').style.display = 'flex';
+
+            let audio = document.getElementById('holi-audio');
+            audio.play().catch((e) => console.log("Audio play blocked by browser"));
+        }
+
+        // WhatsApp Share Logic
+        function shareOnWhatsApp() {
+            let inputName = document.getElementById('user-name-input').value.trim();
+
+            if (inputName === "") {
+                alert("कृपया पहले बॉक्स में अपना नाम लिखें!");
+                return;
+            }
+
+            let baseUrl = window.location.href.split('?')[0];
+            let shareUrl = baseUrl + "?n=" + encodeURIComponent(inputName);
+
+            let message = "🎨 *" + inputName + "* ने आपके लिए होली का एक रंगीन और जादुई तोहफा भेजा है! 🎁 जल्दी नीले लिंक पर क्लिक करके देखें 👇\n\n" + shareUrl;
+
+            window.location.href = "whatsapp://send?text=" + encodeURIComponent(message);
+        }
+    </script>
+</body>
+
+</html>
